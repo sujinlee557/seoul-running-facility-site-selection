@@ -1,4 +1,4 @@
-# Where Should Seoul Expand Its Runner Stations?
+# Data-Driven Site Selection & Service Strategy for Running Facilities in Seoul Subway Stations
 
 **Team project · Team Blockbuster · 2026 Seoul Big Data Competition**
 
