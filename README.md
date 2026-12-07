@@ -1,44 +1,27 @@
-# Data-Driven Site Selection & Service Strategy for Urban Running Facilities in Seoul
+# Where Should Seoul Expand Its Runner Stations?
 
-## Project Overview
+**Team project · Team Blockbuster · 2026 Seoul Big Data Competition**
 
-Developed a data-driven approach to identifying suitable locations for public running facilities in Seoul, combining actual running activity with urban mobility and environmental data. The project aimed to support facility planning while considering geographic equity and practical implementation constraints.
-
-**Project:** 2026 Seoul Big Data Analytics Competition
-
-**Project Type:** Team Data Analytics Project
-
-## Dataset
-
-- 14 datasets covering running activity, population, transportation, parks, and pedestrian infrastructure
-- 757 running segments collected through the Strava API
-- 308 subway stations analyzed across Seoul
-
-## Methodology
-
-1. **Data Preprocessing:** Removed outliers and duplicate routes, performed spatial mapping, and integrated multiple datasets.
-2. **Spatial Statistics:** Applied Moran's I and LISA to identify spatial patterns in running demand.
-3. **Clustering:** Used K-means to classify 308 subway stations into four location types.
-4. **Accessibility Analysis:** Screened 186 candidate stations using pedestrian network accessibility.
-5. **Demand Scoring:** Combined spatial indicators using PCA and Information Entropy Weighting (IEW).
-6. **Location Optimization:** Applied Gradual Coverage MCLP with district-level equity constraints.
-7. **Field Validation:** Assessed candidate stations on-site and proposed location-specific service strategies.
-
-## Key Results
-
-- Identified **21 running-demand hotspots**
-- Shortlisted **186 candidate subway stations**
-- Identified **19 new candidate sites across 15 districts**, alongside six existing facilities
-- Conducted on-site assessments at five stations, identifying space constraints at two locations
-
-## Tools & Technologies
-
-Python, GeoPandas, OSMnx, QGIS, scikit-learn, SciPy, Strava API, Moran's I, LISA, K-means, PCA, IEW, MCLP
+Runner Stations turn space in Seoul subway stations into facilities that support runners. Our team asked which stations could serve the most running demand while retaining existing facilities and distributing new sites across districts. We screened **186 candidate stations** and selected **25 sites**, including **19 additions across 15 districts**, for further planning.
 
 ## My Contributions
 
-Participated throughout the analytical workflow, including problem definition, data collection and preprocessing, spatial analysis, clustering, demand scoring, optimization, interpretation, field validation, and service strategy development.
+Contributed to problem definition, data selection and collection, Strava preprocessing, spatial data processing and integration, K-means clustering (including selection of the number of clusters and statistical validation), geospatial visualization, field assessments of site suitability, station-specific facility and service recommendations, and interpretation and communication of findings in the report and presentation.
 
-## Repository Status
+![Final site-selection map of Seoul with existing stations in red and proposed additions in blue](selected-stations.png)
 
-This repository currently provides an overview of the project. Analysis code and supporting results will be added after review of the materials available for public release.
+*Existing sites are shown in red and selected additions in blue. Map from the team’s final presentation, slide 18.*
+
+## Data and analysis
+
+- **Data preparation.** The team collected 757 running segments through the Strava API, screened them for outliers and overlapping routes, and linked activity to subway stations and 250-meter grid cells. The analysis also used Seoul mobility and resident population data, subway ridership, park boundaries, and pedestrian and street-tree data.
+- **Spatial statistics and screening.** Global Moran’s I indicated positive spatial autocorrelation in Strava activity (I = 0.2716, permutation p = 0.001). Local Indicators of Spatial Association (LISA) identified 21 high-high stations. K-means grouped 308 stations into four types using six features covering parks, ridership, and running activity. After excluding the cluster with weaker running infrastructure and applying an 800-meter walking-access screen to park entrances, 186 candidates remained.
+- **Demand scoring and optimization.** PCA combined Strava activity and mobility on running routes into one demand indicator. Information entropy weighting (IEW) assigned 37.57% to that indicator, 4.66% to resident population, 16.53% to tree-lined walking conditions, and 41.24% to park overlap. A gradual coverage Maximum Covering Location Problem (MCLP) maximized weighted demand using quadratic distance decay within 800 meters. The model retained six existing sites and limited selection to two per district under the study’s constraints.
+
+## Policy implications and limits
+
+The model selected Junggye and Sinmokdong, which were already on Seoul’s planning list at the time of the study. Field visits supported further consideration of Samseong Jungang and Hanseong Baekje. At Boramae Park and Gwanaksan, field visits found no usable station space despite high modeled demand. Strava activity represents platform users, and implementation depends on space availability and site assessment.
+
+The Python file presents the team’s PCA, IEW, and MCLP implementation in English. The figures and selections above come from the submitted report and final presentation. The portfolio copy was reviewed without rerunning the model, and the original input datasets are omitted.
+
+[PCA, IEW, and MCLP code](runner_station_model.py)
